@@ -175,6 +175,10 @@
 
   gtag('config', 'G-NX70P7VETB');
   gtag('config', 'G-M1DQ6PGKKB');
+  document.addEventListener('click', function (e) {
+    var link = e.target.closest && e.target.closest('a[href^="tel:"]');
+    if (link) gtag('event', 'clic_telephone', { numero: link.getAttribute('href').slice(4) });
+  });
 </script>
 </head>
 <body>
