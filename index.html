@@ -1160,6 +1160,39 @@
     font-size:0.98rem;
   }
 
+  /* PARTENAIRES (bandeau) */
+  .partners-strip{background:var(--highlight);padding:0 0 90px;}
+  .partners-strip-head{text-align:center;margin-bottom:28px;}
+  .partners-strip-head h2{font-size:clamp(1.6rem,3vw,2.1rem);margin-bottom:8px;}
+  .partners-strip-head p{color:#4a4a4a;font-size:1rem;}
+  .partners-viewport{overflow:hidden;}
+  .partners-track{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;}
+  .partners-track.is-scrolling{justify-content:flex-start;flex-wrap:nowrap;width:max-content;animation:partners-scroll var(--partners-duration,30s) linear infinite;}
+  .partners-viewport:hover .partners-track.is-scrolling,
+  .partners-track.is-scrolling.is-paused{animation-play-state:paused;}
+  @keyframes partners-scroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+  .partner-chip{
+    flex:0 0 auto;
+    width:190px;
+    background:#fff;
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:18px 16px 16px;
+    display:flex;flex-direction:column;align-items:center;gap:10px;
+    text-align:center;
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .partner-chip:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(26,58,92,0.14);}
+  .partner-chip img{height:96px;width:auto;max-width:150px;object-fit:contain;}
+  .partner-chip span{font-weight:700;color:var(--navy);font-size:0.95rem;}
+  .partners-more{text-align:center;margin-top:24px;}
+  .partners-more a{font-weight:700;color:var(--navy);text-decoration:underline;}
+  .partners-more a:hover{color:var(--accent);}
+  @media (prefers-reduced-motion: reduce){
+    .partners-viewport{overflow-x:auto;}
+    .partners-track.is-scrolling{animation:none;}
+  }
+
   /* AVIS CLIENTS */
   .reviews-section{background:var(--highlight);}
   .reviews-header{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:36px;}
@@ -1976,6 +2009,38 @@
     </div>
   </div>
 </section>
+
+<section class="partners-strip" id="partenaires">
+  <div class="container">
+    <div class="partners-strip-head">
+      <h2>Nos partenaires</h2>
+      <p>Les artisans avec qui nous travaillons sur nos chantiers.</p>
+    </div>
+    <div class="partners-viewport">
+      <div class="partners-track" id="partners-track"></div>
+    </div>
+    <p class="partners-more"><a href="nos-partenaires.html">Découvrir nos partenaires →</a></p>
+  </div>
+</section>
+
+<script>
+  // PARTENAIRES — ajoutez chaque nouveau partenaire ici (et sa carte sur nos-partenaires.html, avec le même id).
+  // Le défilement automatique démarre à partir de 3 partenaires.
+  const partners = [
+    { name: "Vertuose Élagage", logo: "assets/partenaire-vertuose-elagage.jpg", id: "vertuose-elagage" },
+  ];
+  (function () {
+    const track = document.getElementById('partners-track');
+    const chip = p => `<a class="partner-chip" href="nos-partenaires.html#${p.id}"><img src="${p.logo}" alt="Logo ${p.name}" loading="lazy"><span>${p.name}</span></a>`;
+    if (partners.length === 0) { document.getElementById('partenaires').style.display = 'none'; return; }
+    if (partners.length < 3) { track.innerHTML = partners.map(chip).join(''); return; }
+    track.innerHTML = partners.map(chip).join('') + partners.map(chip).join('').replace(/<a /g, '<a aria-hidden="true" tabindex="-1" ');
+    track.style.setProperty('--partners-duration', (partners.length * 6) + 's');
+    track.classList.add('is-scrolling');
+    track.addEventListener('touchstart', () => track.classList.add('is-paused'), { passive: true });
+    track.addEventListener('touchend', () => track.classList.remove('is-paused'));
+  })();
+</script>
 
 <footer>
   <div class="container footer-top">
