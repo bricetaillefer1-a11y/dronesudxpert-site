@@ -1229,12 +1229,15 @@
     flex-shrink:0;
   }
   .reviews-arrow:hover{background:var(--navy);color:#fff;}
-  .reviews-dots{display:flex;align-items:center;gap:8px;}
+  .reviews-dots{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;min-width:0;}
   .review-dot{width:9px;height:9px;border-radius:50%;background:#c7d4de;border:none;cursor:pointer;padding:0;transition:background .2s ease,transform .2s ease;}
   .review-dot.active{background:var(--navy);transform:scale(1.3);}
+  .reviews-counter{display:none;min-width:70px;text-align:center;font-weight:700;color:var(--navy);font-size:0.98rem;}
 
   @media (max-width: 640px){
     .review-card{padding:26px 22px;}
+    .reviews-dots{display:none;}
+    .reviews-counter{display:block;}
   }
 
   /* FOOTER */
@@ -2002,6 +2005,7 @@
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg>
         </button>
         <div class="reviews-dots" id="reviews-dots"></div>
+        <div class="reviews-counter" id="reviews-counter" aria-live="polite"></div>
         <button class="reviews-arrow" id="reviews-next" aria-label="Avis suivant">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"></path></svg>
         </button>
@@ -2486,6 +2490,7 @@
       current = (index + reviews.length) % reviews.length;
       track.style.transform = `translateX(-${current * 100}%)`;
       dots.forEach((d, i) => d.classList.toggle('active', i === current));
+      document.getElementById('reviews-counter').textContent = `${current + 1} / ${reviews.length}`;
     }
 
     function startAutoplay() {
