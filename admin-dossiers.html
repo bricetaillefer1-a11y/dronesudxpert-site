@@ -186,8 +186,15 @@
       gate.style.display = 'none';
       app.style.display = 'block';
       loadDossiers();
+    } else if (resp.status === 429) {
+      sessionStorage.removeItem('dsx_admin_pw');
+      gateMsg.textContent = 'Trop de tentatives. Accès bloqué pendant 15 minutes.';
     } else {
-      gateMsg.textContent = 'Mot de passe incorrect.';
+      sessionStorage.removeItem('dsx_admin_pw');
+      const data = await resp.json().catch(() => ({}));
+      gateMsg.textContent = typeof data.attemptsLeft === 'number'
+        ? `Mot de passe incorrect. ${data.attemptsLeft} essai${data.attemptsLeft > 1 ? 's' : ''} restant${data.attemptsLeft > 1 ? 's' : ''} avant blocage.`
+        : 'Mot de passe incorrect.';
     }
   });
 

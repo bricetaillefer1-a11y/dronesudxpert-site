@@ -6,6 +6,8 @@ import { AwsClient } from "aws4fetch";
 
 const CODE_CHARS = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"; // no 0/O, 1/I/L — avoids confusion
 const DEFAULT_DAYS = 10;
+const MAX_ADMIN_FAILS = 10;
+const ADMIN_LOCK_SECONDS = 15 * 60;
 
 function corsHeaders(request, env) {
   const origin = request.headers.get("Origin") || "";
@@ -80,6 +82,24 @@ export default {
     }
 
     try {
+      // Brute-force guard: after MAX_ADMIN_FAILS wrong passwords from one IP,
+      // every admin route answers 429 until ADMIN_LOCK_SECONDS have passed
+      // since the last failure.
+      if (path.startsWith("/api/admin/")) {
+        const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+        const failKey = `authfail:${ip}`;
+        const fails = parseInt((await env.DOSSIERS_KV.get(failKey)) || "0", 10);
+        if (fails >= MAX_ADMIN_FAILS) {
+          return json({ error: "locked", retryAfterMinutes: ADMIN_LOCK_SECONDS / 60 }, 429,
+            { ...cors, "Retry-After": String(ADMIN_LOCK_SECONDS) });
+        }
+        if (!requireAdmin(request, env)) {
+          await env.DOSSIERS_KV.put(failKey, String(fails + 1), { expirationTtl: ADMIN_LOCK_SECONDS });
+          return json({ error: "unauthorized", attemptsLeft: MAX_ADMIN_FAILS - fails - 1 }, 401, cors);
+        }
+        if (fails > 0) ctx.waitUntil(env.DOSSIERS_KV.delete(failKey));
+      }
+
       // --- Admin: create a new dossier, returns a fresh code ---
       if (path === "/api/admin/create" && request.method === "POST") {
         if (!requireAdmin(request, env)) return json({ error: "unauthorized" }, 401, cors);
