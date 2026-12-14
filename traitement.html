@@ -243,6 +243,59 @@
   }
   .photo-feature img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center;display:block;}
   .back-link{display:inline-block;margin-top:48px;font-weight:700;color:var(--navy);}
+  .block-title{font-size:clamp(1.6rem,3vw,2.2rem);color:var(--navy);margin-bottom:10px;}
+  .block-sub{color:#555;font-size:1rem;max-width:680px;margin-bottom:28px;line-height:1.6;}
+  .block{margin-top:72px;}
+
+  /* Cartes prestations avec photo */
+  .t-services{display:grid;grid-template-columns:1fr 1fr;gap:28px;}
+  .t-card{border:1px solid var(--border);border-radius:14px;overflow:hidden;background:#fff;display:flex;flex-direction:column;box-shadow:0 10px 28px rgba(26,58,92,0.08);transition:transform .25s ease, box-shadow .25s ease;}
+  .t-card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(26,58,92,0.16);}
+  .t-card-photo{position:relative;aspect-ratio:4/3;overflow:hidden;}
+  .t-card-photo img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease;}
+  .t-card:hover .t-card-photo img{transform:scale(1.04);}
+  .t-card-badge{position:absolute;left:16px;bottom:16px;background:rgba(26,58,92,0.9);color:#fff;font-weight:700;font-size:0.85rem;padding:7px 14px;border-radius:30px;}
+  .t-card-body{padding:26px 26px 28px;display:flex;flex-direction:column;flex:1;}
+  .t-card-body h3{font-size:1.6rem;color:var(--navy);margin-bottom:6px;}
+  .t-card-body p{color:#444;font-size:0.98rem;line-height:1.65;margin:10px 0 18px;flex:1;}
+  .t-card-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;}
+  .t-card-actions .btn{padding:11px 20px;font-size:0.92rem;}
+
+  /* Étapes */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  .step{background:var(--highlight);border:1px solid var(--border);border-radius:14px;padding:26px 22px;}
+  .step-num{width:38px;height:38px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.15rem;margin-bottom:14px;}
+  .step h4{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.2rem;color:var(--navy);margin-bottom:6px;}
+  .step p{color:#444;font-size:0.94rem;line-height:1.6;}
+
+  /* Dernier chantier */
+  .latest{display:grid;grid-template-columns:1fr 1.1fr;border-radius:16px;overflow:hidden;background:var(--navy);color:#fff;box-shadow:0 18px 44px rgba(26,58,92,0.25);}
+  .latest-photo{min-height:100%;}
+  .latest-photo img{width:100%;height:100%;object-fit:cover;aspect-ratio:3/4;}
+  .latest-body{padding:40px 38px;display:flex;flex-direction:column;justify-content:center;}
+  .latest-tag{display:inline-block;align-self:flex-start;background:var(--accent);color:#06293f;font-weight:700;font-size:0.82rem;padding:7px 14px;border-radius:30px;margin-bottom:16px;}
+  .latest-body h3{font-size:clamp(1.6rem,3vw,2.1rem);margin-bottom:12px;color:#fff;}
+  .latest-body p{color:#d8e3ee;font-size:1rem;line-height:1.7;margin-bottom:14px;}
+  .latest-body .btn{align-self:flex-start;margin-top:8px;background:#fff;color:var(--navy);}
+
+  /* Galerie */
+  .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+  .gallery figure{border-radius:12px;overflow:hidden;position:relative;box-shadow:0 8px 22px rgba(26,58,92,0.12);}
+  .gallery img{width:100%;aspect-ratio:3/4;object-fit:cover;transition:transform .5s ease;}
+  .gallery figure:hover img{transform:scale(1.05);}
+  .gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 10px;background:linear-gradient(transparent,rgba(13,30,48,0.85));color:#fff;font-size:0.82rem;font-weight:600;}
+  .gallery-more{margin-top:18px;}
+  .gallery-more a{font-weight:700;color:var(--navy);text-decoration:underline;}
+  .gallery-more a:hover{color:var(--accent);}
+
+  @media (max-width: 900px){
+    .t-services, .latest{grid-template-columns:1fr;}
+    .latest-photo img{aspect-ratio:4/3;}
+    .latest-body{padding:30px 24px;}
+    .steps{grid-template-columns:1fr;}
+    .gallery{grid-template-columns:1fr 1fr;}
+    .block{margin-top:56px;}
+  }
   .back-link:hover{color:var(--accent);}
 
   /* FOOTER */
@@ -380,37 +433,88 @@
 
 <section class="section">
   <div class="container">
-    <figure class="photo-feature">
-      <img src="assets/facade-traitement.jpg" alt="Traitement anti-mousse de façade par drone - DroneSudXpert" loading="lazy">
-    </figure>
-    <div class="services-grid">
-      <div class="service-card">
-        <div class="service-top"></div>
-        <div class="service-body">
-          <div class="service-icon-badge"><svg class="icon" width="26" height="26"><use href="#icon-building"></use></svg></div>
-          <h3>Traitement de Façade</h3>
-          <div class="service-subtitle">Action Lente & Éco-responsable</div>
-          <p>Mousse, lichens, micro-organismes — un traitement biocide à action lente (environ 6 mois), sans haute pression, pour une façade fragile ou envahie.</p>
-          <span class="price-tag">À partir de 7,90 €/m²</span>
-          <a href="index.html#devis" class="service-link">Demander un devis →</a>
-          <a href="traitement-facade-drone.html" class="service-more">En savoir plus →</a>
+    <div class="t-services">
+      <article class="t-card">
+        <div class="t-card-photo">
+          <img src="assets/facade-traitement.jpg" alt="Traitement anti-mousse de façade par drone - DroneSudXpert" loading="lazy">
+          <span class="t-card-badge">Dès 7,90 €/m² TTC</span>
         </div>
-      </div>
-      <div class="service-card">
-        <div class="service-top"></div>
-        <div class="service-body">
-          <div class="service-icon-badge"><svg class="icon" width="26" height="26"><use href="#icon-roof"></use></svg></div>
+        <div class="t-card-body">
+          <div class="service-subtitle">Action lente &amp; éco-responsable</div>
+          <h3>Traitement de Façade</h3>
+          <p>Mousse, lichens, micro-organismes : un traitement biocide à action lente (environ 6 mois), sans haute pression, pour une façade fragile ou envahie.</p>
+          <div class="t-card-actions">
+            <a href="traitement-facade-drone.html" class="btn btn-navy">En savoir plus</a>
+            <a href="index.html#devis" class="service-link">Demander un devis →</a>
+          </div>
+        </div>
+      </article>
+      <article class="t-card">
+        <div class="t-card-photo">
+          <img src="assets/intervention-aix-toiture-pulverisation.jpg" alt="Drone pulvérisant un traitement anti-mousse sur une toiture en tuiles - DroneSudXpert" loading="lazy">
+          <span class="t-card-badge">Dès 7,90 €/m² TTC</span>
+        </div>
+        <div class="t-card-body">
+          <div class="service-subtitle">Action lente &amp; éco-responsable</div>
           <h3>Traitement de Toiture</h3>
-          <div class="service-subtitle">Action Lente & Éco-responsable</div>
-          <p>Mousse et micro-organismes éliminés à la racine, option hydrofuge, sans agresser vos tuiles ni votre couverture.</p>
-          <span class="price-tag">À partir de 7,90 €/m²</span>
-          <a href="index.html#devis" class="service-link">Demander un devis →</a>
-          <a href="traitement-toiture-drone.html" class="service-more">En savoir plus →</a>
-          <img class="service-photo" src="assets/toiture-traitement.jpg" alt="Traitement anti-mousse de toiture par drone - DroneSudXpert" loading="lazy">
+          <p>Mousse et micro-organismes éliminés à la racine, option hydrofuge, sans agresser vos tuiles ni votre couverture, et sans personne sur le toit.</p>
+          <div class="t-card-actions">
+            <a href="traitement-toiture-drone.html" class="btn btn-navy">En savoir plus</a>
+            <a href="index.html#devis" class="service-link">Demander un devis →</a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="block">
+      <h2 class="block-title">Comment se déroule un traitement ?</h2>
+      <p class="block-sub">Une intervention rapide, réalisée entièrement depuis le sol.</p>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h4>Préparation au sol</h4>
+          <p>Nous installons le drone et son alimentation dans votre jardin ou votre cour. Pas d'échafaudage, pas de nacelle, pas de fermeture de voirie.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h4>Pulvérisation par drone</h4>
+          <p>Le produit arrive par un tuyau jusqu'à la rampe du drone, qui l'applique de façon homogène sur chaque pan, même au-dessus des arbres.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h4>Action progressive</h4>
+          <p>Le traitement agit sur plusieurs mois : mousses et lichens sèchent et se détachent, sans rinçage ni haute pression.</p>
         </div>
       </div>
     </div>
-    <p style="margin-top:8px;"><a href="notre-methode.html" style="color:var(--navy);font-weight:700;text-decoration:underline;">→ Comprendre notre méthode en détail</a></p>
+
+    <div class="block">
+      <div class="latest">
+        <div class="latest-photo">
+          <img src="assets/intervention-aix-toiture-deux-drones.jpg" alt="Drone de traitement et second drone filmant l'intervention au-dessus d'une toiture à Aix-en-Provence" loading="lazy">
+        </div>
+        <div class="latest-body">
+          <span class="latest-tag">Dernier chantier · Aix-en-Provence</span>
+          <h3>Traitement de toiture à Aix-en-Provence</h3>
+          <p>Une maison entourée d'oliviers, d'un grand cyprès et de pins : l'accès au toit était compliqué. Notre drone de traitement est passé au-dessus des arbres pendant qu'un second drone filmait l'intervention.</p>
+          <a href="traitement-toiture-aix-en-provence.html" class="btn">Voir le chantier →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="block">
+      <h2 class="block-title">Nos traitements en images</h2>
+      <p class="block-sub">Photos prises sur nos chantiers, sans retouche.</p>
+      <div class="gallery">
+        <figure><img src="assets/intervention-aix-toiture-pilote.jpg" alt="Télépilote DroneSudXpert pilotant un traitement de toiture depuis le jardin" loading="lazy"><figcaption>Pilotage depuis le jardin</figcaption></figure>
+        <figure><img src="assets/intervention-aix-toiture-rive.jpg" alt="Drone traitant la rive d'une toiture en tuiles" loading="lazy"><figcaption>Traitement des rives</figcaption></figure>
+        <figure><img src="assets/intervention-aix-toiture-cypres.jpg" alt="Drone de traitement évoluant entre un cyprès et un olivier" loading="lazy"><figcaption>Au-dessus des arbres</figcaption></figure>
+        <figure><img src="assets/intervention-aix-toiture-equipe.jpg" alt="Équipe DroneSudXpert préparant le drone de traitement" loading="lazy"><figcaption>Préparation du vol</figcaption></figure>
+      </div>
+      <p class="gallery-more"><a href="nos-interventions.html">Voir tous nos chantiers →</a></p>
+    </div>
+
+    <p style="margin-top:48px;"><a href="notre-methode.html" style="color:var(--navy);font-weight:700;text-decoration:underline;">→ Comprendre notre méthode en détail</a></p>
     <a href="index.html#services" class="back-link">← Retour à nos prestations</a>
   </div>
 </section>
