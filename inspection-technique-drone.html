@@ -17,7 +17,7 @@
 <meta property="og:title" content="Inspection Technique par Drone à Marseille | DroneSudXpert">
 <meta property="og:description" content="Inspection technique par drone à Marseille et dans le Sud : toitures, façades, panneaux solaires, ouvrages industriels. Diagnostic sans échafaudage.">
 <meta property="og:url" content="https://dronesudxpert.com/inspection-technique-drone.html">
-<meta property="og:image" content="https://dronesudxpert.com/assets/van-equipement-terrain.jpg">
+<meta property="og:image" content="https://dronesudxpert.com/assets/inspection-marseille-vue-oblique.jpg">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/favicon.ico" sizes="any">
@@ -147,6 +147,17 @@
   .page-hero-buttons{display:flex;gap:16px;flex-wrap:wrap;}
   .page-hero .btn-navy{background:#fff;color:var(--navy);}
   .page-hero .btn-navy:hover{box-shadow:0 8px 20px rgba(0,0,0,0.3);}
+  .page-hero.has-bg{position:relative;overflow:hidden;padding:96px 0 92px;}
+  .page-hero.has-bg .container{position:relative;z-index:2;}
+  .page-hero.has-bg .hero-text{max-width:560px;}
+  .hero-bg{position:absolute;top:0;right:0;bottom:0;width:56%;height:100%;object-fit:cover;object-position:60% 42%;z-index:0;}
+  .hero-overlay{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg, var(--navy) 0%, var(--navy) 45%, rgba(26,58,92,0.55) 56%, rgba(26,58,92,0.1) 72%, rgba(26,58,92,0) 100%);}
+  @media (max-width: 900px){
+    .page-hero.has-bg{padding:64px 0 60px;}
+    .hero-bg{width:100%;object-position:center 35%;}
+    .page-hero.has-bg .hero-text{max-width:none;}
+    .hero-overlay{background:linear-gradient(180deg, rgba(26,58,92,0.8) 0%, rgba(26,58,92,0.9) 100%);}
+  }
 
   /* CONTENT */
   .content-grid{display:grid;grid-template-columns:2fr 1fr;gap:48px;align-items:start;}
@@ -315,8 +326,11 @@
   <a href="simulation.html" class="btn btn-navy" style="margin-top:8px;">Démarrer une simulation →</a>
 </div>
 
-<section class="page-hero">
+<section class="page-hero has-bg">
+  <img class="hero-bg" src="assets/inspection-marseille-vue-oblique.jpg" alt="Immeuble inspecté par drone à Marseille" style="object-position:50% 50%;" fetchpriority="high">
+  <div class="hero-overlay"></div>
   <div class="container">
+    <div class="hero-text">
     <p class="breadcrumb"><a href="index.html">Accueil</a> / Inspection Technique</p>
     <h1>Inspection Technique par Drone</h1>
     <p class="page-hero-sub">Repérez fissures, dégâts et anomalies sur une toiture, une façade, une installation solaire ou un ouvrage industriel — sans échafaudage, sans nacelle et sans mettre personne en hauteur.</p>
@@ -325,6 +339,7 @@
       <a href="tel:+33658222541" class="btn btn-outline-light">06 58 22 25 41</a>
       <a href="tel:+33762590982" class="btn btn-outline-light">07 62 59 09 82</a>
     </div>
+  </div>
   </div>
 </section>
 
@@ -338,7 +353,8 @@
       <p>Nous survolons l'ouvrage à inspecter avec une caméra 4K pour un repérage visuel précis, complétée si nécessaire par notre caméra thermique qui révèle les anomalies invisibles à l'œil nu : point chaud, déperdition, zone d'humidité sous une surface. Chaque intervention donne lieu à un compte-rendu avec les photos et observations, exploitable pour planifier vos travaux ou appuyer un dossier d'assurance.</p>
 
       <figure class="photo-feature">
-        <img src="assets/van-equipement-terrain.jpg" alt="Véhicule et matériel d'inspection DroneSudXpert : DJI Matrice 4T, mallette et radiocommande" loading="lazy" style="aspect-ratio:3/4;">
+        <img src="assets/inspection-marseille-fissure-plaques-1.jpg" alt="Fissure continue en tête des plaques de pierre d'un nez de balcon, repérée par drone à Marseille" loading="lazy" style="aspect-ratio:auto;">
+        <figcaption>Fissure repérée par drone sur un nez de balcon, lors d'une inspection à Marseille.</figcaption>
       </figure>
 
       <h4>Ce que nous inspectons</h4>
@@ -358,8 +374,8 @@
       <p>Mandatés par un expert, nous avons photographié toutes les fissures des terrasses, nez de balcon et toitures d'un immeuble de cinq étages, puis remis un rapport classant chaque désordre par gravité et par urgence.</p>
       <div class="photo-pair">
         <figure class="photo-feature">
-          <img src="assets/inspection-marseille-fissure-plaques-1.jpg" alt="Fissure continue en tête des plaques de pierre d'un nez de balcon, repérée par drone à Marseille" loading="lazy">
-          <figcaption>Fissure en tête des plaques d'un nez de balcon.</figcaption>
+          <img src="assets/inspection-marseille-fissure-plaques-2.jpg" alt="Fissure sous la couvertine d'un nez de balcon habillé de pierre, repérée par drone à Marseille" loading="lazy">
+          <figcaption>Fissure sous la couvertine d'un nez de balcon.</figcaption>
         </figure>
         <figure class="photo-feature">
           <img src="assets/inspection-marseille-vue-oblique.jpg" alt="Vue par drone d'un immeuble en copropriété inspecté à Marseille" loading="lazy">

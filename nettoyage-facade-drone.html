@@ -147,6 +147,17 @@
   .page-hero-buttons{display:flex;gap:16px;flex-wrap:wrap;}
   .page-hero .btn-navy{background:#fff;color:var(--navy);}
   .page-hero .btn-navy:hover{box-shadow:0 8px 20px rgba(0,0,0,0.3);}
+  .page-hero.has-bg{position:relative;overflow:hidden;padding:96px 0 92px;}
+  .page-hero.has-bg .container{position:relative;z-index:2;}
+  .page-hero.has-bg .hero-text{max-width:560px;}
+  .hero-bg{position:absolute;top:0;right:0;bottom:0;width:56%;height:100%;object-fit:cover;object-position:60% 42%;z-index:0;}
+  .hero-overlay{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg, var(--navy) 0%, var(--navy) 45%, rgba(26,58,92,0.55) 56%, rgba(26,58,92,0.1) 72%, rgba(26,58,92,0) 100%);}
+  @media (max-width: 900px){
+    .page-hero.has-bg{padding:64px 0 60px;}
+    .hero-bg{width:100%;object-position:center 35%;}
+    .page-hero.has-bg .hero-text{max-width:none;}
+    .hero-overlay{background:linear-gradient(180deg, rgba(26,58,92,0.8) 0%, rgba(26,58,92,0.9) 100%);}
+  }
 
   /* CONTENT */
   .content-grid{display:grid;grid-template-columns:2fr 1fr;gap:48px;align-items:start;}
@@ -342,8 +353,11 @@
   <a href="simulation.html" class="btn btn-navy" style="margin-top:8px;">Démarrer une simulation →</a>
 </div>
 
-<section class="page-hero">
+<section class="page-hero has-bg">
+  <img class="hero-bg" src="assets/hero-nettoyage-facade.jpg" alt="Drone nettoyant une façade" style="object-position:60% 40%;" fetchpriority="high">
+  <div class="hero-overlay"></div>
   <div class="container">
+    <div class="hero-text">
     <p class="breadcrumb"><a href="index.html">Accueil</a> / <a href="index.html#services">Services</a> / Nettoyage de Façade</p>
     <h1>Nettoyage de Façade par Drone</h1>
     <p class="page-hero-sub">Un produit actif suivi d'un rinçage haute pression, par drone, pour redonner son éclat à une façade encrassée par la pollution — crépi, bardage, béton. Sans échafaudage ni nacelle, à partir de 7,90 €/m².</p>
@@ -352,6 +366,7 @@
       <a href="tel:+33658222541" class="btn btn-outline-light">06 58 22 25 41</a>
       <a href="tel:+33762590982" class="btn btn-outline-light">07 62 59 09 82</a>
     </div>
+  </div>
   </div>
 </section>
 

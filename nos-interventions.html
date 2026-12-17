@@ -142,6 +142,17 @@
   .breadcrumb a:hover{color:var(--accent);}
   .page-hero h1{font-size:clamp(2.2rem,5vw,3.4rem);margin-bottom:16px;color:#fff;}
   .page-hero-sub{font-size:1.05rem;color:#d8e3ee;max-width:680px;margin-bottom:0;line-height:1.6;}
+  .page-hero.has-bg{position:relative;overflow:hidden;padding:96px 0 92px;}
+  .page-hero.has-bg .container{position:relative;z-index:2;}
+  .page-hero.has-bg .hero-text{max-width:560px;}
+  .hero-bg{position:absolute;top:0;right:0;bottom:0;width:56%;height:100%;object-fit:cover;object-position:60% 42%;z-index:0;}
+  .hero-overlay{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg, var(--navy) 0%, var(--navy) 45%, rgba(26,58,92,0.55) 56%, rgba(26,58,92,0.1) 72%, rgba(26,58,92,0) 100%);}
+  @media (max-width: 900px){
+    .page-hero.has-bg{padding:64px 0 60px;}
+    .hero-bg{width:100%;object-position:center 35%;}
+    .page-hero.has-bg .hero-text{max-width:none;}
+    .hero-overlay{background:linear-gradient(180deg, rgba(26,58,92,0.8) 0%, rgba(26,58,92,0.9) 100%);}
+  }
 
   /* FILTERS */
   .filters-section{background:var(--highlight);padding:40px 0;}
@@ -294,11 +305,15 @@
   <a href="simulation.html" class="btn btn-navy" style="margin-top:8px;">Démarrer une simulation →</a>
 </div>
 
-<section class="page-hero">
+<section class="page-hero has-bg">
+  <img class="hero-bg" src="assets/intervention-aix-toiture-equipe.jpg" alt="Équipe DroneSudXpert en intervention" style="object-position:50% 45%;" fetchpriority="high">
+  <div class="hero-overlay"></div>
   <div class="container">
+    <div class="hero-text">
     <p class="breadcrumb"><a href="index.html">Accueil</a> / Nos interventions</p>
     <h1>Nos interventions</h1>
     <p class="page-hero-sub">Nos chantiers réalisés par drone dans le Sud de la France — nettoyage, traitement, inspection et recherche de fuite. Filtrez par département pour voir nos interventions près de chez vous.</p>
+  </div>
   </div>
 </section>
 

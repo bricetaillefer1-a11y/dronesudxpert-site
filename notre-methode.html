@@ -145,6 +145,17 @@
   .page-hero-buttons{display:flex;gap:16px;flex-wrap:wrap;}
   .page-hero .btn-navy{background:#fff;color:var(--navy);}
   .page-hero .btn-navy:hover{box-shadow:0 8px 20px rgba(0,0,0,0.3);}
+  .page-hero.has-bg{position:relative;overflow:hidden;padding:96px 0 92px;}
+  .page-hero.has-bg .container{position:relative;z-index:2;}
+  .page-hero.has-bg .hero-text{max-width:560px;}
+  .hero-bg{position:absolute;top:0;right:0;bottom:0;width:56%;height:100%;object-fit:cover;object-position:60% 42%;z-index:0;}
+  .hero-overlay{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg, var(--navy) 0%, var(--navy) 45%, rgba(26,58,92,0.55) 56%, rgba(26,58,92,0.1) 72%, rgba(26,58,92,0) 100%);}
+  @media (max-width: 900px){
+    .page-hero.has-bg{padding:64px 0 60px;}
+    .hero-bg{width:100%;object-position:center 35%;}
+    .page-hero.has-bg .hero-text{max-width:none;}
+    .hero-overlay{background:linear-gradient(180deg, rgba(26,58,92,0.8) 0%, rgba(26,58,92,0.9) 100%);}
+  }
 
   /* CONTENT */
   .content-grid{display:grid;grid-template-columns:2fr 1fr;gap:48px;align-items:start;}
@@ -327,8 +338,11 @@
   <a href="simulation.html" class="btn btn-navy" style="margin-top:8px;">Démarrer une simulation →</a>
 </div>
 
-<section class="page-hero">
+<section class="page-hero has-bg">
+  <img class="hero-bg" src="assets/dji-matrice-4t-terrain.jpg" alt="Drone DJI Matrice 4T et sa radiocommande sur le terrain" style="object-position:50% 50%;" fetchpriority="high">
+  <div class="hero-overlay"></div>
   <div class="container">
+    <div class="hero-text">
     <p class="breadcrumb"><a href="index.html">Accueil</a> / Notre Méthode</p>
     <h1>Notre Méthode</h1>
     <p class="page-hero-sub">Comment nous diagnostiquons, nettoyons et traitons vos façades et toitures — sans jargon, avec les vrais produits, les vraies étapes et les vraies limites de chaque solution.</p>
@@ -337,6 +351,7 @@
       <a href="tel:+33658222541" class="btn btn-outline-light">06 58 22 25 41</a>
       <a href="tel:+33762590982" class="btn btn-outline-light">07 62 59 09 82</a>
     </div>
+  </div>
   </div>
 </section>
 
@@ -384,6 +399,13 @@
       <div class="callout">
         <strong>Bon à savoir :</strong> un traitement anti-mousse agit progressivement sur plusieurs mois, il n'efface pas la mousse instantanément comme le ferait un simple rinçage haute pression. Et comme tout traitement biocide, une nouvelle application reste nécessaire après quelques années pour maintenir la protection dans le temps — nous vous le disons clairement dès le devis, sans promesse de résultat "à vie".
       </div>
+
+      <h4>Notre matériel et notre équipe</h4>
+      <p>Nous arrivons sur chaque chantier avec un véhicule équipé de tout le matériel nécessaire : drones de pulvérisation pour le nettoyage et le traitement, drone DJI Matrice 4T avec caméra thermique pour les inspections, et l'ensemble des produits et accessoires. Nos interventions sont réalisées par des télépilotes certifiés DGAC/EASA.</p>
+
+      <figure class="photo-feature">
+        <img src="assets/van-equipement-terrain.jpg" alt="Véhicule DroneSudXpert floqué avec le drone DJI Matrice 4T et sa radiocommande au premier plan" loading="lazy" style="aspect-ratio:3/4;">
+      </figure>
 
       <h4>Pourquoi le drone plutôt qu'une méthode traditionnelle ?</h4>
       <p>Appliqué manuellement, un traitement biocide impose de monter en hauteur avec l'équipement de protection adapté. Avec le drone, le produit est pulvérisé depuis le sol, de façon homogène et dosée, sans échafaudage ni exposition de nos équipes en hauteur. Vous pouvez retrouver le détail de tous ces avantages sur notre page <a href="pourquoi-le-drone.html">Pourquoi le Drone ?</a></p>
