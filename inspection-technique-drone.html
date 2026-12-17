@@ -190,6 +190,18 @@
   .aside-nav a{display:block;padding:8px 0;font-weight:600;font-size:0.95rem;color:var(--navy);border-bottom:1px solid var(--border);}
   .aside-nav a:last-child{border-bottom:none;}
   .aside-nav a:hover{color:var(--accent);}
+  .case-card{display:grid;grid-template-columns:180px 1fr;gap:0;border-radius:14px;overflow:hidden;background:var(--navy);margin:28px 0 8px;box-shadow:0 12px 30px rgba(26,58,92,0.2);}
+  .case-card img{width:100%;height:100%;object-fit:cover;}
+  .case-card-body{padding:22px 24px;color:#fff;}
+  .case-card-tag{font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:var(--accent);margin-bottom:6px;}
+  .case-card-body h5{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.3rem;margin-bottom:8px;}
+  .case-card-body p{color:#d8e3ee;font-size:0.93rem;line-height:1.6;margin-bottom:12px;}
+  .case-card-body a{color:#fff;font-weight:700;text-decoration:underline;}
+  .case-card-body a:hover{color:var(--accent);}
+  .photo-pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px 0 8px;}
+  .photo-pair .photo-feature{margin:0;}
+  .photo-feature figcaption{padding:10px 14px;background:var(--highlight);font-size:0.85rem;color:var(--navy);font-weight:600;}
+  @media (max-width:600px){ .photo-pair{grid-template-columns:1fr;} .case-card{grid-template-columns:1fr;} .case-card img{aspect-ratio:4/3;} }
   .back-link{display:inline-block;margin-top:40px;font-weight:700;color:var(--navy);}
   .back-link:hover{color:var(--accent);}
 
@@ -341,6 +353,28 @@
 
       <h4>Pour qui ?</h4>
       <p>Copropriétés et syndics avant un ravalement ou une réfection de toiture, entreprises industrielles et agricoles, gestionnaires de parcs photovoltaïques, propriétaires souhaitant faire un état des lieux avant ou après un sinistre.</p>
+
+      <h4>Exemple : fissures d'une copropriété à Marseille</h4>
+      <p>Mandatés par un expert, nous avons photographié toutes les fissures des terrasses, nez de balcon et toitures d'un immeuble de cinq étages, puis remis un rapport classant chaque désordre par gravité et par urgence.</p>
+      <div class="photo-pair">
+        <figure class="photo-feature">
+          <img src="assets/inspection-marseille-fissure-carrelage-nez-balcon.jpg" alt="Fissure traversant le carrelage d'une terrasse jusqu'au nez de balcon, repérée par drone à Marseille" loading="lazy">
+          <figcaption>Fissure traversant une terrasse jusqu'au nez de balcon.</figcaption>
+        </figure>
+        <figure class="photo-feature">
+          <img src="assets/inspection-marseille-cour.jpg" alt="Vue par drone d'un immeuble en copropriété inspecté à Marseille" loading="lazy">
+          <figcaption>L'immeuble inspecté, vu par le drone.</figcaption>
+        </figure>
+      </div>
+      <div class="case-card">
+        <img src="assets/inspection-marseille-plante-fissure.jpg" alt="Plante poussant dans une fissure de terrasse en copropriété à Marseille" loading="lazy">
+        <div class="case-card-body">
+          <div class="case-card-tag">Exemple de chantier · Marseille</div>
+          <h5>Toutes les fissures d'un immeuble, sans échafaudage</h5>
+          <p>Photos HD de chaque désordre, rapport détaillé, recommandations et vidéos remis à l'expert et à la copropriété.</p>
+          <a href="inspection-fissures-copropriete-marseille.html">Voir le chantier →</a>
+        </div>
+      </div>
 
       <a href="index.html#services" class="back-link">← Retour à nos prestations</a>
     </div>
