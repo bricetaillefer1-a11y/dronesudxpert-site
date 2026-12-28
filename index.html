@@ -39,7 +39,8 @@
   "url": "https://dronesudxpert.com/",
   "telephone": "+33658222541",
   "priceRange": "€€",
-  "description": "Nettoyage et traitement de façades, toitures, panneaux solaires et vitres par drone. Sans échafaudage. Télépilotes professionnels certifiés DGAC.",
+  "description": "Nettoyage, traitement et inspection par drone de façades, toitures et panneaux solaires à Marseille et dans le Sud. Pour syndics, entreprises et particuliers. Sans échafaudage. Télépilotes certifiés DGAC.",
+  "email": "contact@dronesudxpert.fr",
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "272 Boulevard Perier",
@@ -69,7 +70,10 @@
     {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Nettoyage et traitement de façade par drone", "url": "https://dronesudxpert.com/nettoyage-facade-drone.html"}},
     {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Nettoyage et traitement de toiture par drone", "url": "https://dronesudxpert.com/nettoyage-toiture-drone.html"}},
     {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Nettoyage de panneaux solaires par drone", "url": "https://dronesudxpert.com/nettoyage-panneaux-solaires-drone.html"}},
-    {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Nettoyage de vitres", "url": "https://dronesudxpert.com/nettoyage-vitres-drone.html"}}
+    {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Nettoyage de vitres", "url": "https://dronesudxpert.com/nettoyage-vitres-drone.html"}},
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Inspection technique par drone", "url": "https://dronesudxpert.com/inspection-technique-drone.html" } },
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Prise de vue par drone", "url": "https://dronesudxpert.com/prise-de-vue-drone.html" } },
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Photogrammétrie et modélisation 3D par drone", "url": "https://dronesudxpert.com/photogrammetrie-3d-drone.html" } }
   ]
 }
 </script>
@@ -1262,7 +1266,7 @@
     color:#fff;
   }
   .footer-top{
-    padding:64px 0 40px;
+    padding-top:64px;padding-bottom:40px;
     display:grid;
     grid-template-columns:1.1fr 0.85fr 0.85fr 0.85fr;
     gap:32px;
@@ -1343,6 +1347,20 @@
     .stats-bar{flex-direction:column;}
     .stat-chip{border-right:none;border-bottom:1px solid rgba(255,255,255,0.25);}
     .stat-chip:last-child{border-bottom:none;}
+  }
+  /* Menu sur iPad à l'horizontale / petits écrans d'ordinateur */
+  .nav-links a, .nav-dropdown-toggle{white-space:nowrap;}
+  @media (min-width: 901px) and (max-width: 1260px){
+    .navbar{padding-left:16px;padding-right:16px;}
+    .logo-img{height:78px;}
+    .nav-links{gap:14px;}
+    .nav-links a{font-size:0.86rem;}
+    .nav-cta .btn-outline-navy{display:none;}
+    .nav-cta .btn{padding:9px 16px;font-size:0.86rem;}
+  }
+  @media (min-width: 1261px){
+    .nav-links{gap:18px;}
+    .nav-cta .btn{padding:10px 18px;}
   }
 </style>
 <!-- Google tag (gtag.js) -->
