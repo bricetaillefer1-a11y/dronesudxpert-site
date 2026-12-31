@@ -1,0 +1,57 @@
+name: IndexNow
+
+on:
+  push:
+    branches: [claude/dronesudxpert-website-25k2hs]
+    paths: ['**.html', 'sitemap.xml']
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: List changed public pages
+        id: urls
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          SITE=https://dronesudxpert.com
+          if [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ] || ! git cat-file -e "$BEFORE" 2>/dev/null; then
+            URLS=$(grep -o '<loc>[^<]*</loc>' sitemap.xml | sed 's#<loc>##;s#</loc>##')
+          else
+            URLS=$(git diff --name-only --diff-filter=AM "$BEFORE" "$GITHUB_SHA" -- '*.html' sitemap.xml | while read -r f; do
+              [ "$f" = sitemap.xml ] && { echo "$SITE/"; continue; }
+              u="$SITE/${f%index.html}"
+              grep -q "<loc>$u</loc>" sitemap.xml && echo "$u"
+            done | sort -u)
+          fi
+          echo "$URLS"
+          { echo 'list<<EOF'; echo "$URLS"; echo 'EOF'; } >> "$GITHUB_OUTPUT"
+
+      - name: Wait for GitHub Pages to publish
+        if: steps.urls.outputs.list != ''
+        run: sleep 150
+
+      - name: Notify IndexNow (Bing, Yandex, Seznam…)
+        if: steps.urls.outputs.list != ''
+        env:
+          LIST: ${{ steps.urls.outputs.list }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request
+          urls = [u for u in os.environ["LIST"].split() if u]
+          body = json.dumps({
+              "host": "dronesudxpert.com",
+              "key": "d1acf1efd3c5e4ba0eef2753ac1823bf",
+              "keyLocation": "https://dronesudxpert.com/d1acf1efd3c5e4ba0eef2753ac1823bf.txt",
+              "urlList": urls,
+          }).encode()
+          req = urllib.request.Request("https://api.indexnow.org/indexnow", data=body,
+                                       headers={"Content-Type": "application/json; charset=utf-8"})
+          with urllib.request.urlopen(req) as r:
+              print(r.status, len(urls), "URL(s) envoyées")
+          PY
